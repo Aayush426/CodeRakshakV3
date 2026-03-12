@@ -10,19 +10,22 @@ load_dotenv(ROOT_DIR / '.env')
 
 from app.database import engine, Base
 from app.models.project import Project
+from app.models.note import QANote
 from app.routes.projects import router as projects_router
 from app.routes.workspace import router as workspace_router
 from app.routes.repos import router as repos_router
+from app.routes.qa import router as qa_router
 
 # Create tables
 Base.metadata.create_all(bind=engine)
 
-app = FastAPI(title="CodeRakshak API", version="1.0.0")
+app = FastAPI(title="CodeRakshak API", version="2.0.0")
 
 # Include routers
 app.include_router(projects_router)
 app.include_router(workspace_router)
 app.include_router(repos_router)
+app.include_router(qa_router)
 
 app.add_middleware(
     CORSMiddleware,

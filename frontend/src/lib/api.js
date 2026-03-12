@@ -32,3 +32,16 @@ export const cleanWorkspace = (id, data) =>
 export const cloneRepo = (data) => api.post("/repos/clone", data);
 export const pullRepo = (data) => api.post("/repos/pull", data);
 export const getRepoStatus = (id) => api.get(`/repos/status/${id}`);
+
+// QA Tools
+export const getCodeStats = (id) => api.get(`/projects/${id}/code-stats`);
+export const getTodoScan = (id) => api.get(`/projects/${id}/todo-scan`);
+export const getSecretScan = (id) => api.get(`/projects/${id}/secret-scan`);
+export const searchCode = (id, query) => api.get(`/projects/${id}/search`, { params: { q: query } });
+export const getTestCoverage = (id) => api.get(`/projects/${id}/test-coverage`);
+
+// QA Notes
+export const listNotes = (id) => api.get(`/projects/${id}/notes`);
+export const createNote = (id, data) => api.post(`/projects/${id}/notes`, data);
+export const updateNote = (id, noteId, data) => api.put(`/projects/${id}/notes/${noteId}`, data);
+export const deleteNote = (id, noteId) => api.delete(`/projects/${id}/notes/${noteId}`);

@@ -49,7 +49,7 @@ export default function CreateProjectDialog({ open, onOpenChange, onCreated }) {
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-[480px] bg-card border-border" data-testid="create-project-dialog">
+      <DialogContent className="sm:max-w-[480px] bg-white border-border" data-testid="create-project-dialog">
         <DialogHeader>
           <DialogTitle className="font-heading text-xl">New Project</DialogTitle>
           <DialogDescription>
@@ -103,7 +103,7 @@ export default function CreateProjectDialog({ open, onOpenChange, onCreated }) {
               type="submit"
               disabled={loading}
               data-testid="submit-create-project"
-              className="bg-[hsl(211,100%,50%)] hover:bg-[hsl(211,100%,45%)] text-white"
+              className="bg-[hsl(221,83%,53%)] hover:bg-[hsl(221,83%,46%)] text-white"
             >
               {loading && <Loader2 className="w-4 h-4 mr-2 animate-spin" />}
               Create Project

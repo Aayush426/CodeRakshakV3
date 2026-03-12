@@ -94,7 +94,7 @@ export default function FileExplorer({ projectId, tree, source }) {
 
   return (
     <div className="flex h-[600px] border border-border rounded-md overflow-hidden" data-testid="file-explorer">
-      <div className="w-[280px] shrink-0 border-r border-border bg-[#030303]">
+      <div className="w-[280px] shrink-0 border-r border-border bg-[hsl(210,20%,97%)]">
         <div className="px-3 py-2 border-b border-border">
           <p className="text-xs font-mono text-muted-foreground uppercase tracking-wider">Explorer</p>
         </div>
@@ -118,7 +118,7 @@ export default function FileExplorer({ projectId, tree, source }) {
                     key={node.path}
                     data-testid={"file-tree-" + node.name}
                     className={"file-tree-item flex items-center gap-1 w-full text-left px-2 py-1 text-sm rounded-sm " +
-                      (isSelected ? "bg-[hsl(211,100%,50%/0.15)] text-[hsl(211,100%,60%)]" : "text-muted-foreground hover:text-foreground")}
+                      (isSelected ? "bg-[hsl(221,83%,53%/0.08)] text-[hsl(221,83%,53%)]" : "text-muted-foreground hover:text-foreground")}
                     style={{ paddingLeft: depth * 16 + 8 }}
                     onClick={function() {
                       if (isDir) toggleExpand(node.path);

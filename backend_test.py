@@ -293,6 +293,183 @@ class CodeRakshakAPITester:
         
         return success
 
+    def test_qa_code_stats(self):
+        """Test QA code statistics endpoint"""
+        print("\n=== QA CODE STATISTICS ===")
+        
+        if not self.project_id:
+            print("❌ No project ID available - skipping code stats tests")
+            return False
+            
+        success, response = self.run_test(
+            "Get code statistics",
+            "GET",
+            f"projects/{self.project_id}/code-stats",
+            200
+        )
+        
+        if success and response:
+            print(f"   Total files: {response.get('total_files', 'N/A')}")
+            print(f"   Total lines: {response.get('total_lines', 'N/A')}")
+            print(f"   File types: {len(response.get('file_types', []))}")
+            print(f"   Largest files: {len(response.get('largest_files', []))}")
+        
+        return success
+
+    def test_qa_todo_scan(self):
+        """Test QA TODO/FIXME scanner"""
+        print("\n=== QA TODO/FIXME SCANNER ===")
+        
+        if not self.project_id:
+            print("❌ No project ID available - skipping TODO scan tests")
+            return False
+            
+        success, response = self.run_test(
+            "Scan for TODO/FIXME annotations",
+            "GET",
+            f"projects/{self.project_id}/todo-scan",
+            200
+        )
+        
+        if success and response:
+            print(f"   Total findings: {response.get('total', 'N/A')}")
+            print(f"   By tag: {response.get('by_tag', {})}")
+            print(f"   By priority: {response.get('by_priority', {})}")
+        
+        return success
+
+    def test_qa_secret_scan(self):
+        """Test QA secret scanner"""
+        print("\n=== QA SECRET SCANNER ===")
+        
+        if not self.project_id:
+            print("❌ No project ID available - skipping secret scan tests")
+            return False
+            
+        success, response = self.run_test(
+            "Scan for secrets and credentials",
+            "GET",
+            f"projects/{self.project_id}/secret-scan",
+            200
+        )
+        
+        if success and response:
+            print(f"   Total findings: {response.get('total', 'N/A')}")
+            print(f"   By severity: {response.get('by_severity', {})}")
+        
+        return success
+
+    def test_qa_code_search(self):
+        """Test QA code search functionality"""
+        print("\n=== QA CODE SEARCH ===")
+        
+        if not self.project_id:
+            print("❌ No project ID available - skipping code search tests")
+            return False
+            
+        success, response = self.run_test(
+            "Search for 'middleware' in code",
+            "GET",
+            f"projects/{self.project_id}/search?q=middleware",
+            200
+        )
+        
+        if success and response:
+            print(f"   Total results: {response.get('total', 'N/A')}")
+            print(f"   Query: {response.get('query', 'N/A')}")
+            print(f"   Truncated: {response.get('truncated', False)}")
+        
+        return success
+
+    def test_qa_test_coverage(self):
+        """Test QA test coverage detection"""
+        print("\n=== QA TEST COVERAGE DETECTION ===")
+        
+        if not self.project_id:
+            print("❌ No project ID available - skipping test coverage tests")
+            return False
+            
+        success, response = self.run_test(
+            "Detect test files and coverage",
+            "GET",
+            f"projects/{self.project_id}/test-coverage",
+            200
+        )
+        
+        if success and response:
+            print(f"   Test file count: {response.get('test_file_count', 'N/A')}")
+            print(f"   Source file count: {response.get('source_file_count', 'N/A')}")
+            print(f"   Test ratio: {response.get('test_ratio', 'N/A')}%")
+            print(f"   Has tests: {response.get('has_tests', False)}")
+        
+        return success
+
+    def test_qa_notes_crud(self):
+        """Test QA Notes CRUD operations"""
+        print("\n=== QA NOTES CRUD ===")
+        
+        if not self.project_id:
+            print("❌ No project ID available - skipping notes tests")
+            return False
+            
+        note_id = None
+        
+        # Create a QA note
+        note_data = {
+            "title": "Test QA Finding",
+            "content": "This is a test QA finding for automated testing",
+            "severity": "medium",
+            "category": "bug",
+            "file_path": "test/example.js",
+            "line_number": 42
+        }
+        
+        success, response = self.run_test(
+            "Create QA note",
+            "POST",
+            f"projects/{self.project_id}/notes",
+            200,
+            data=note_data
+        )
+        
+        if success and response.get('id'):
+            note_id = response['id']
+            print(f"   Created note ID: {note_id}")
+        else:
+            return False
+        
+        # List all QA notes
+        success, response = self.run_test(
+            "List QA notes",
+            "GET",
+            f"projects/{self.project_id}/notes",
+            200
+        )
+        
+        if success and response:
+            print(f"   Total notes: {response.get('total', 'N/A')}")
+        
+        # Update note status
+        update_data = {"status": "in_progress"}
+        
+        success, response = self.run_test(
+            "Update QA note status",
+            "PUT",
+            f"projects/{self.project_id}/notes/{note_id}",
+            200,
+            data=update_data
+        )
+        
+        # Delete the note
+        success, response = self.run_test(
+            "Delete QA note",
+            "DELETE",
+            f"projects/{self.project_id}/notes/{note_id}",
+            200
+        )
+        
+        return success
+
     def test_project_deletion(self):
         """Test project deletion (cleanup)"""
         print("\n=== PROJECT DELETION ===")
@@ -326,6 +503,12 @@ class CodeRakshakAPITester:
             self.test_activity_and_reports,
             self.test_file_upload,
             self.test_workspace_cleanup,
+            self.test_qa_code_stats,
+            self.test_qa_todo_scan,
+            self.test_qa_secret_scan,
+            self.test_qa_code_search,
+            self.test_qa_test_coverage,
+            self.test_qa_notes_crud,
             self.test_project_deletion
         ]
         
