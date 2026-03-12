@@ -1,2 +1,6 @@
 2026-03-12T00:13:30.123193+00:00 | project_created | Workspace created for project 3
 2026-03-12T00:14:05.353845+00:00 | file_uploaded | Uploaded config.py
+2026-03-12T00:30:34.160694+00:00 | workspace_cleanup | Cleaned: scans
+2026-03-12T00:30:36.536059+00:00 | workspace_cleanup | Cleaned: scans, reports, full_reset
+2026-03-12T00:35:03.968415+00:00 | todo_scan | Found 0 annotations
+2026-03-12T00:35:04.031917+00:00 | secret_scan | Found 0 potential secrets
